@@ -1,12 +1,12 @@
 import { SiteFooter } from "./SiteFooter";
-import { Logo } from "./ui";
+import { SiteHeader } from "./SiteHeader";
 
 export function LegalPage({ title, updated, sections }: { title: string; updated: string; sections: [string, string][] }) {
   return (
     <div className="flex min-h-screen flex-col">
+      <SiteHeader />
       <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-10">
-        <Logo />
-        <h1 className="mt-10 text-3xl font-bold">{title}</h1>
+        <h1 className="label-type mt-4 text-5xl">{title}</h1>
         <p className="mt-2 text-sm text-muted">Last updated {updated}</p>
         {sections.map(([heading, body]) => (
           <section key={heading} className="mt-8">

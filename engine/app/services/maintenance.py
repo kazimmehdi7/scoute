@@ -9,6 +9,7 @@ from sqlalchemy import delete, select, update
 from ..clock import utc_today, utcnow
 from ..db import SessionLocal
 from ..models import AuthToken, FeedRun, Opportunity, SearchJob, SentinelProduct, WatchItem
+from .guest import delete_expired_guests
 
 logger = logging.getLogger(__name__)
 
@@ -28,5 +29,6 @@ def cleanup() -> None:
         db.execute(delete(SearchJob).where(SearchJob.created_at < now - timedelta(days=KEEP_DAYS)))
         db.execute(delete(FeedRun).where(FeedRun.feed_date < cutoff))
         db.execute(delete(AuthToken).where(AuthToken.expires_at < now))
+        delete_expired_guests(db)
         db.commit()
     logger.info("Cleanup removed %d old opportunities", removed)

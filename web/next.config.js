@@ -18,6 +18,10 @@ const csp = [
 module.exports = {
   output: "standalone",
   poweredByHeader: false,
+  // Hosts without a proxy in front (the one-container demo) let Next.js pass /api on to the engine.
+  async rewrites() {
+    return process.env.API_PROXY ? [{ source: "/api/:path*", destination: `${process.env.API_PROXY}/api/:path*` }] : [];
+  },
   async headers() {
     return [
       {

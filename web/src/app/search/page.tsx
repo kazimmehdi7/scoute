@@ -79,7 +79,7 @@ export default function SearchPage() {
 
   return (
     <AppShell title="Check a product">
-      <div className="kpi-card p-5 shadow-sm" style={{ "--tile-accent": "var(--customs)" } as React.CSSProperties}>
+      <div className="panel p-5">
         <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
           <label className="sr-only" htmlFor="q">
             Product
@@ -143,7 +143,7 @@ export default function SearchPage() {
         />
 
         {busy && (
-          <div className="kpi-card p-10 text-center shadow-sm">
+          <div className="panel p-10 text-center shadow-sm">
             <div className="mx-auto mb-3 h-6 w-6 animate-spin rounded-full border-2 border-rule border-t-customs" />
             <p className="text-sm font-bold text-ink">{job?.progress}…</p>
             <p className="mt-1 text-xs text-muted">

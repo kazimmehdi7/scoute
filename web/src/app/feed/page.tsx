@@ -7,7 +7,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { Empty, ErrorNote } from "@/components/Empty";
 import { OpportunityTable } from "@/components/OpportunityTable";
 import { api, errorText, withWs } from "@/lib/api";
-import { Kpi, Loading } from "@/components/ui";
+import { Kpi, Kpis, Loading } from "@/components/ui";
 import { money } from "@/lib/format";
 import type { Brief, Card } from "@/lib/types";
 
@@ -95,19 +95,19 @@ export default function FeedPage() {
         />
       ) : (
         <>
-          <div className="stagger mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <Kpi label="Products today" value={feed.total} accent="customs"
+          <Kpis>
+            <Kpi label="Products today" value={feed.total}
                  note={new Date(`${feed.date}T00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric" })} />
-            <Kpi label="Worth sourcing" value={sourceable.length} accent="success" tone="text-go" note="Clear your profit target" />
+            <Kpi label="Worth sourcing" value={sourceable.length} tone="text-go" note="Clear your profit target" />
             <Kpi label="Average profit" value={sourceable.length ? money(averageProfit) : "—"} note="Per sale, worth sourcing" />
-            <Kpi label="Safest" value={filters.safe.items.length} accent="hold" note="25%+ room before a loss" />
-          </div>
+            <Kpi label="Safest" value={filters.safe.items.length} note="25%+ room before a loss" />
+          </Kpis>
 
           <div className="mb-4 flex flex-wrap gap-1.5" role="group" aria-label="Filter products">
             {Object.entries(filters).map(([key, { label, items }]) => (
               <button key={key} aria-pressed={filter === key} onClick={() => setFilter(key as typeof filter)}
                       className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${filter === key
-                        ? "border-transparent bg-grad-customs text-white" : "border-rule bg-surface text-muted hover:border-rule-strong hover:text-ink"}`}>
+                        ? "border-transparent bg-customs text-white" : "border-rule bg-surface text-muted hover:border-rule-strong hover:text-ink"}`}>
                 {label} ({items.length})
               </button>
             ))}

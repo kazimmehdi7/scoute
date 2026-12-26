@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { useAuth } from "@/components/AuthProvider";
 import { Empty, ErrorNote, Locked } from "@/components/Empty";
-import { ConfirmButton, Kpi, Loading, Sparkline, useDelayed } from "@/components/ui";
+import { ConfirmButton, Kpi, Kpis, Loading, Sparkline, useDelayed } from "@/components/ui";
 import { api, errorText, withWs } from "@/lib/api";
 import { ago, money, pct } from "@/lib/format";
 import type { SentinelData, SentinelItem } from "@/lib/types";
@@ -74,13 +74,13 @@ export default function SentinelPage() {
                href="/feed" cta="See today's products" />
       ) : (
         <div className="space-y-6">
-          <div className="stagger grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <Kpi label="Products tracked" value={data.kpis.monitored} accent="customs" />
-            <Kpi label="Losing money" value={data.kpis.critical} accent={data.kpis.critical ? "accent-warm" : "success"}
+          <Kpis>
+            <Kpi label="Products tracked" value={data.kpis.monitored} />
+            <Kpi label="Losing money" value={data.kpis.critical}
                  tone={data.kpis.critical ? "text-stop" : "text-go"} />
-            <Kpi label="At risk" value={data.kpis.warning} accent="hold" />
+            <Kpi label="At risk" value={data.kpis.warning} />
             <Kpi label="Using your real ad cost" value={`${data.kpis.using_real_cpa} of ${data.kpis.monitored}`} />
-          </div>
+          </Kpis>
           {data.items.map((item) => (
             <SentinelCard key={item.id} item={item} onSaved={load} onError={setErr} onRemove={() => remove(item.id)} />
           ))}

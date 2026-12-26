@@ -15,8 +15,9 @@ from ..db import get_db
 from ..models import AuthToken, Usage, User, Workspace
 from ..notify import email_enabled, send_email
 from ..ratelimit import rate_limit
+from ..services.guest import create_guest, is_guest
 from .schemas import DeleteAccountIn, ForgotPasswordIn, Login, Register, ResetPasswordIn, SettingsIn, VerifyEmailIn
-from .workspaces import workspace_out
+from .workspaces import DEFAULT_BRIEF, workspace_out
 
 router = APIRouter()
 
@@ -27,7 +28,7 @@ def user_out(user: User, db: Session) -> dict:
     workspaces = db.scalars(select(Workspace).where(Workspace.owner_id == user.id).order_by(Workspace.created_at))
     return {"id": user.id, "email": user.email, "name": user.name, "plan": user.plan, "limits": plan(user),
             "settings": user.settings, "email_verified": user.email_verified,
-            "workspaces": [workspace_out(w) for w in workspaces], "demo": settings.demo,
+            "workspaces": [workspace_out(w) for w in workspaces], "demo": settings.demo, "guest": is_guest(user),
             "billing_enabled": bool(settings.stripe_secret_key), "has_subscription": bool(user.stripe_customer_id)}
 
 
@@ -80,6 +81,14 @@ def login(body: Login, db: Session = Depends(get_db)):
     if not user or not check_pw(body.password, user.password_hash):
         raise HTTPException(401, "Email or password is incorrect")
     return _session(user, db)
+
+
+@router.post("/auth/guest", dependencies=[Depends(rate_limit("guest", 10, 3600))])
+def guest(db: Session = Depends(get_db)):
+    """A ready-made account for looking around, deleted after a day. Only exists on demo installations."""
+    if not settings.demo:
+        raise HTTPException(404, "The live demo isn't available here")
+    return _session(create_guest(db, DEFAULT_BRIEF), db)
 
 
 @router.post("/auth/resend-verification", dependencies=[Depends(rate_limit("resend_verify", 3, 600))])

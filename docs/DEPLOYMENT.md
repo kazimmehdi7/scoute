@@ -1,12 +1,22 @@
 # Putting Scoute online
 
+## A free public demo
+
+`demo/Dockerfile` puts the web app, the API and a SQLite file in one container with sample data. It runs in under 512 MB of memory, so a free plan is enough.
+
+On [Render](https://render.com), choose **New > Blueprint** and pick this repository; `render.yaml` holds the settings. Any other host that builds a Dockerfile works too: use `demo/Dockerfile` with the repository root as the build context.
+
+Visitors get their own store, deleted after a day. The database resets whenever the container restarts, so don't use this setup for real customers.
+
+## The real product
+
 `docker-compose.prod.yml` runs everything on one server: the web app, the API, PostgreSQL, and Caddy for automatic HTTPS.
 
-## 1. Server and domain
+### 1. Server and domain
 
 Use a Linux server with Docker and 2 GB of memory (4 GB for live marketplace data). Point your domain's DNS at it and open ports 80 and 443.
 
-## 2. Settings
+### 2. Settings
 
 ```bash
 cp .env.example .env
@@ -26,7 +36,7 @@ openssl rand -hex 32
 
 Docker Compose sets the database address, site address and production mode for you.
 
-## 3. Start
+### 3. Start
 
 ```bash
 docker compose -f docker-compose.prod.yml up -d --build
@@ -34,7 +44,7 @@ docker compose -f docker-compose.prod.yml up -d --build
 
 Run the same command after every update. Database changes are applied at startup.
 
-## 4. Email and payments
+### 4. Email and payments
 
 | Setting in `engine/.env` | What it turns on |
 | --- | --- |
@@ -47,7 +57,7 @@ Run the same command after every update. Database changes are applied at startup
 
 In Stripe, add a webhook to `https://YOUR_DOMAIN/api/billing/webhook` for `checkout.session.completed` and `customer.subscription.created`, `.updated` and `.deleted`. Turn on the customer portal with plan changes and cancellation. Try it all with test keys first.
 
-## 5. Backups
+### 5. Backups
 
 ```bash
 docker compose -f docker-compose.prod.yml exec -T postgres pg_dump -U scoute scoute | gzip > scoute-$(date +%F).sql.gz

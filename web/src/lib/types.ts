@@ -17,7 +17,7 @@ export type User = {
     workspaces: number; categories: number; full_detail: boolean; reports: boolean;
   };
   settings: Record<string, number | boolean>; workspaces: Workspace[];
-  demo: boolean; billing_enabled: boolean; has_subscription: boolean;
+  demo: boolean; guest: boolean; billing_enabled: boolean; has_subscription: boolean;
 };
 
 export type Card = {
@@ -32,7 +32,7 @@ export type Inputs = Record<string, number> & { channel: string };
 /** Locked products only carry net, margin, sell and target. */
 export type Profit = {
   net: number; margin: number; sell: number; target: number;
-  landed: number; fees: number; ads: number; returns: number; buffer: number;
+  landed: number; duty: number; broker: number; fees: number; ads: number; returns: number; buffer: number;
   max_buy_price: number; max_ad_per_sale: number; lines: { key: string; label: string; amount: number }[];
 };
 
@@ -42,7 +42,8 @@ export type FailurePoint = {
 };
 export type Failure = { safety: SafetyLevel; points: FailurePoint[]; biggest_risks: { label: string; drop: number }[] };
 export type Verdict = { action: Action; reasons: string[] };
-export type Calculation = { inputs: Inputs; profit: Profit; failure: Failure; verdict: Verdict };
+export type CurvePoint = { price: number; net: number };
+export type Calculation = { inputs: Inputs; price_curve: CurvePoint[]; profit: Profit; failure: Failure; verdict: Verdict };
 
 export type Listing = {
   source: string; title: string; url: string; affiliate_url?: string; price: number | null;
@@ -56,6 +57,7 @@ export type Opportunity = {
   duty: { label: string; hts: string; low: number; high: number } | null;
   launch: { keywords: string[]; angles: string[] } | null;
   affiliate: { rate: number; per_sale: number };
+  price_curve?: CurvePoint[];
   breakeven?: { budget: number; units: number | null };
 };
 

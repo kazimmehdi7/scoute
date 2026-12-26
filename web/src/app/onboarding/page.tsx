@@ -40,7 +40,7 @@ export default function Onboarding() {
     const active = b[k] === v;
     return (
       <button type="button" onClick={() => setB({ ...b, [k]: v })}
-              className={`relative rounded-md border px-4 py-3 text-left text-sm transition-all duration-150 ${active ? "border-customs bg-customs-tint shadow-sm" : "border-rule bg-surface hover:-translate-y-0.5 hover:border-rule-strong hover:shadow-sm"}`}>
+              className={`relative rounded-md border px-4 py-3 text-left text-sm transition-all duration-150 ${active ? "border-customs bg-customs-tint shadow-sm" : "border-rule bg-surface hover:border-rule-strong hover:shadow-sm"}`}>
         <span className={`font-semibold ${active ? "text-customs-deep" : "text-ink"}`}>{label}</span>
         {note && <span className="mt-0.5 block text-xs text-muted">{note}</span>}
         {active && (
@@ -53,12 +53,12 @@ export default function Onboarding() {
   };
 
   return (
-    <div className="min-h-screen bg-grad-mesh">
+    <div className="min-h-screen ">
       <div className="mx-auto max-w-2xl px-5 py-12">
         <Logo href={workspace?.has_brief ? "/feed" : "/"} />
-        <h1 className="animate-slide-up mt-6 text-3xl font-bold">What are you looking for?</h1>
+        <h1 className="mt-6 text-3xl font-bold">What are you looking for?</h1>
         <p className="mt-2 text-muted">We use this to filter your daily list. You can change it any time.</p>
-        <div className="panel-accent animate-pop-in mt-8 space-y-8 p-6 [animation-delay:80ms]">
+        <div className="panel mt-8 space-y-8 p-6 ">
           <ErrorNote message={err} />
           <fieldset>
             <legend className="label">How you sell</legend>
@@ -95,7 +95,7 @@ export default function Onboarding() {
             <div className="flex flex-wrap gap-2">
               {meta?.categories.map(c => (
                 <button key={c.id} type="button" onClick={() => toggle(c.id)} aria-pressed={b.categories.includes(c.id)}
-                        className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition-all duration-150 ${b.categories.includes(c.id) ? "border-transparent bg-grad-customs text-white shadow-sm" : "border-rule bg-surface text-ink hover:border-rule-strong"}`}>
+                        className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition-all duration-150 ${b.categories.includes(c.id) ? "border-transparent bg-customs text-white shadow-sm" : "border-rule bg-surface text-ink hover:border-rule-strong"}`}>
                   {c.label}
                 </button>
               ))}

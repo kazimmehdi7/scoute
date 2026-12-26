@@ -24,6 +24,8 @@ flowchart LR
 | `engine/app/data/` | Duty, fee, return, commission and currency tables, edited without code changes |
 | `web/src/app/` | One folder per page |
 | `web/src/components/` | Shared interface parts |
+| `web/e2e/` | Browser tests |
+| `demo/` | The whole demo in one container |
 
 ## How a product becomes a verdict
 
@@ -48,7 +50,11 @@ Shared facts are stored once. Personal numbers are always calculated, so changin
 
 **Rate limits are per process.** They stop simple scripts. Behind several instances, add a limit at the proxy.
 
-**SQLite for local use only.** It allows one writer at a time. Production uses PostgreSQL.
+**Demo visitors get real accounts.** One click creates a temporary account and replays two weeks of sample prices through the normal monitoring code, so the demo can't drift from the product. The endpoint only exists in demo mode, is rate limited, and cleanup deletes the accounts after a day.
+
+**The public calculator is the real engine.** The home page calls the API instead of copying the formula into TypeScript. The cost is a request per change, which is delayed slightly and rate limited.
+
+**SQLite for local use and the demo only.** It allows one writer at a time. Production uses PostgreSQL.
 
 ## Changing the database
 

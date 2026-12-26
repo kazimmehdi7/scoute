@@ -9,12 +9,13 @@ from ..auth import current_user, plan, workspace_for
 from ..config import PLANS
 from ..db import get_db
 from ..engine import analyze
-from ..engine.profit import breakeven_units
+from ..engine.profit import breakeven_units, price_curve
 from ..engine.tables import load
 from ..models import Opportunity, User
+from ..ratelimit import rate_limit
 from ..services.feed import feed_for, unlocked_ids
 from ..services.sourcing import personalize
-from .schemas import Overrides, RecalcIn
+from .schemas import CalculateIn, Overrides, RecalcIn
 from .serializers import card, detail
 from .workspaces import brief_of
 
@@ -69,6 +70,7 @@ def get_opportunity(oid: str, workspace_id: str | None = None, user: User = Depe
     out = detail(row, data, full)
     if full and data["profit"]:
         out["breakeven"] = {"budget": brief["budget"], "units": breakeven_units(data["profit"]["net"], brief["budget"])}
+        out["price_curve"] = price_curve(data["inputs"])
     return out
 
 
@@ -91,6 +93,14 @@ def recalc(oid: str, body: RecalcIn, workspace_id: str | None = None, user: User
                                        data["category"], sell["title"], user.settings, brief["channel"],
                                        brief["market"], brief["sourcing"], data["mode"])
     inputs = apply_overrides(base, overrides)
-    return {"inputs": inputs, **analyze.evaluate(
+    return {"inputs": inputs, "price_curve": price_curve(inputs), **analyze.evaluate(
         inputs, max(data.get("confidence", 0), USER_CONFIDENCE), max(data.get("match_confidence", 0), USER_MATCH),
         sell.get("rank"), sell.get("rank_before"))}
+
+
+@router.post("/calculate", dependencies=[Depends(rate_limit("calculate", 240, 60))])
+def calculate(body: CalculateIn):
+    """The public calculator: the same maths as the app, for numbers anyone types in. Stores nothing."""
+    inputs, duty_info = analyze.build_inputs(body.sell, body.supplier, body.ship, "default", body.title,
+                                             {"ad_cost_pct": body.ad_pct}, body.channel, body.market, body.sourcing, "dropship")
+    return {"duty": duty_info, "price_curve": price_curve(inputs), **analyze.evaluate(inputs, 1.0, 1.0)}

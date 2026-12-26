@@ -89,7 +89,7 @@ export default function ReportPage() {
       </header>
 
       {r.demo && (
-        <div className="mt-4 rounded border border-amber-300 bg-amber-50 px-4 py-2 text-xs font-medium text-amber-900">
+        <div className="mt-4 rounded border border-hold/40 bg-hold-tint px-4 py-2 text-xs font-medium text-ink">
           Sample report. These products and prices are demo data, not live market data.
         </div>
       )}

@@ -1,9 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/public-sans/400.css";
-import "@fontsource/public-sans/500.css";
-import "@fontsource/public-sans/600.css";
-import "@fontsource/public-sans/700.css";
-import "@fontsource/public-sans/800.css";
+import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 import { AuthProvider } from "@/components/AuthProvider";
 
@@ -18,12 +14,12 @@ export const metadata: Metadata = {
   openGraph: { title, description, siteName: "Scoute", type: "website" },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#F6F4EF" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#FFD83D" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="font-sans">
-      <body className="min-h-screen bg-paper text-ink antialiased">
+      <body>
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>

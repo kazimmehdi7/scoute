@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { ErrorNote } from "@/components/Empty";
 import { SiteFooter } from "@/components/SiteFooter";
-import { Logo } from "@/components/ui";
+import { SiteHeader } from "@/components/SiteHeader";
 import { api, errorText } from "@/lib/api";
 
 const PLANS = [
@@ -31,22 +31,19 @@ export default function Pricing() {
   }
 
   return (
-    <div className="min-h-screen bg-grad-mesh">
-      <header className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
-        <Logo href={user ? "/feed" : "/"} />
-        {!user && <Link href="/login" className="text-sm text-muted hover:text-ink">Log in</Link>}
-      </header>
-      <main className="mx-auto max-w-5xl px-6 pb-20 pt-8">
-        <h1 className="text-3xl font-bold">Check the numbers before you pay for samples.</h1>
+    <div className="min-h-screen ">
+      <SiteHeader />
+      <main className="mx-auto max-w-5xl px-6 pb-20 pt-14">
+        <h1 className="label-type text-5xl">Check the numbers before you pay for samples.</h1>
         <p className="mt-3 max-w-2xl text-muted">Start free. Upgrade when you want every product, your own numbers and daily alerts. Cancel any time.</p>
         <ErrorNote message={err} />
         {user && !user.billing_enabled && <p className="mt-4 text-sm text-muted">Payments aren't connected on this installation. In development, choosing a plan switches it instantly so you can try the features.</p>}
-        <div className="stagger mt-10 grid gap-6 md:grid-cols-3">
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
           {PLANS.map(p => {
             const current = user?.plan === p.id;
             const featured = p.id === "pro";
             return (
-              <div key={p.id} className={`relative flex flex-col p-6 transition-all duration-200 ${featured ? "panel-accent shadow-glow" : "panel-hover"}`}>
+              <div key={p.id} className={`relative flex flex-col p-6 ${featured ? "panel " : "panel"}`}>
                 <p className="text-sm text-muted">{p.for}</p>
                 <h2 className="mt-1 text-xl font-bold">{p.name}</h2>
                 <p className="mt-3"><span className="num text-3xl font-extrabold">{p.price}</span><span className="text-sm text-muted"> / month</span></p>

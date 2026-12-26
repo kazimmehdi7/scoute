@@ -10,6 +10,7 @@ import asyncio
 import logging
 from collections.abc import Awaitable, Iterable
 from dataclasses import dataclass
+from datetime import date
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -130,9 +131,9 @@ def _alert_kind(before: dict, after: dict) -> str | None:
     return None
 
 
-def _with_today(history: list | None, entry: dict) -> list:
+def _with_day(history: list | None, entry: dict, day: date | None) -> list:
     """One history point per day, however often prices are checked."""
-    today = utc_today().isoformat()
+    today = (day or utc_today()).isoformat()
     return [h for h in history or [] if h.get("date") != today][-(HISTORY_DAYS - 1):] + [{"date": today, **entry}]
 
 
@@ -164,7 +165,8 @@ async def _run(model, workspace_id: str | None, update_item, page: str) -> int:
     return len(alerts)
 
 
-def _update_watch(w: WatchItem, inputs: dict) -> Alert | None:
+def update_watch(w: WatchItem, inputs: dict, day: date | None = None) -> Alert | None:
+    """Recalculate one watched product. Returns an alert when its profit moved enough to matter."""
     before, after = w.last_result or {}, summarize(inputs)
     # Compare with the numbers last alerted on, so a slow slide still adds up to an alert.
     reference = before.get("reference") or before
@@ -181,18 +183,18 @@ def _update_watch(w: WatchItem, inputs: dict) -> Alert | None:
         reference = after
     w.inputs = inputs
     w.last_result = {**after, "reference": {k: reference.get(k, 0) for k in ("net", "sell", "supplier")}}
-    w.history = _with_today(w.history, {"net": after["net"], "action": after["action"]})
+    w.history = _with_day(w.history, {"net": after["net"], "action": after["action"]}, day)
     w.last_checked = utcnow()
     return alert
 
 
-def update_sentinel(sp: SentinelProduct, inputs: dict) -> Alert | None:
+def update_sentinel(sp: SentinelProduct, inputs: dict, day: date | None = None) -> Alert | None:
     """Recalculate one Sentinel product. Returns an alert when it got worse."""
     severity = {"THRIVING": 0, "STABLE": 0, "WARNING": 1, "CRITICAL": 2}
     health = sentinel.health(inputs, sp.reported_cpa)
     level, previous = health["threat_level"], sp.threat_level
     sp.inputs, sp.threat_level, sp.last_scanned_at = inputs, level, utcnow()
-    sp.history = _with_today(sp.history, {"net": health["net_profit"], "threat": level})
+    sp.history = _with_day(sp.history, {"net": health["net_profit"], "threat": level}, day)
     if severity[level] <= severity.get(previous, 0):
         return None
     return Alert(workspace_id=sp.workspace_id, watch_id=sp.id, kind="destroyed" if level == "CRITICAL" else "weakened",
@@ -202,7 +204,7 @@ def update_sentinel(sp: SentinelProduct, inputs: dict) -> Alert | None:
 
 
 async def recalc_watch(workspace_id: str | None = None) -> int:
-    return await _run(WatchItem, workspace_id, _update_watch, "watchlist")
+    return await _run(WatchItem, workspace_id, update_watch, "watchlist")
 
 
 async def recalc_sentinel(workspace_id: str | None = None) -> int:

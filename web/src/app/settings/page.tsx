@@ -35,7 +35,7 @@ export default function SettingsPage() {
       <div className="max-w-2xl space-y-6">
         <ErrorNote message={error} />
         {message && <Notice onDismiss={() => setMessage(null)}>{message}</Notice>}
-        {user && <><Preferences key={user.id} run={run} /><Plan run={run} /><Security run={run} /></>}
+        {user && <><Preferences key={user.id} run={run} />{!user.guest && <><Plan run={run} /><Security run={run} /></>}</>}
       </div>
     </AppShell>
   );
@@ -79,9 +79,11 @@ function Preferences({ run }: { run: Run }) {
       ))}
       <div className="space-y-4 border-t border-rule pt-5">
         <label className="block"><span className="label">Name</span><input className="field" maxLength={120} value={name} onChange={(e) => setName(e.target.value)} /></label>
-        <label className="flex items-center gap-2 text-sm">
+        {!user!.guest && (
+          <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" checked={alerts} onChange={(e) => setAlerts(e.target.checked)} /> Email me when a tracked product changes
         </label>
+        )}
       </div>
       <button className="btn-primary">Save settings</button>
     </form>

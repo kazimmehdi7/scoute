@@ -21,3 +21,7 @@ next-env.d.ts
 *.db-wal
 engine/debug/
 .DS_Store
+
+# Browser test output
+test-results/
+playwright-report/

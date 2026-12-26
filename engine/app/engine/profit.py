@@ -66,6 +66,12 @@ def compute(i: dict) -> dict:
     }
 
 
+def price_curve(i: dict, points: int = 31) -> list[dict]:
+    """Net profit at selling prices from a quarter to 1.75 times today's, with every other input unchanged."""
+    prices = [round(i["sell"] * (0.25 + 1.5 * n / (points - 1)), 2) for n in range(points)]
+    return [{"price": price, "net": compute({**i, "sell": price})["net"]} for price in prices]
+
+
 def breakeven_units(net: float, budget: float) -> int | None:
     """Units needed to earn back a test budget (ads + samples)."""
     if net <= 0 or not budget:

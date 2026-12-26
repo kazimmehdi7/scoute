@@ -43,16 +43,16 @@ export function AppShell({ children, title, actions }: { children: React.ReactNo
 
   return (
     <div className="min-h-screen">
-      <DemoBanner show={user.demo} />
+      <DemoBanner show={user.demo} guest={user.guest} />
       <div className="flex">
         {open && <div className="no-print fixed inset-0 z-20 bg-ink/30 backdrop-blur-[1px] md:hidden" onClick={() => setOpen(false)} aria-hidden />}
-        <aside className={`no-print fixed inset-y-0 left-0 z-30 flex w-64 flex-col border-r border-rule bg-surface transition-transform duration-200 ease-out md:sticky md:top-0 md:h-screen md:translate-x-0 ${open ? "translate-x-0 shadow-lg" : "-translate-x-full"}`}>
-          <div className="border-b border-rule px-5 py-5"><Logo href="/feed" /></div>
+        <aside className={`no-print fixed inset-y-0 left-0 z-30 flex w-64 flex-col bg-ink text-white transition-transform duration-200 ease-out md:sticky md:top-0 md:h-screen md:translate-x-0 ${open ? "translate-x-0 shadow-lg" : "-translate-x-full"}`}>
+          <div className="px-5 pb-3 pt-6"><Logo href="/feed" light /></div>
 
           {user.workspaces.length > 1 && (
-            <div className="border-b border-rule px-4 py-3">
+            <div className="px-5 py-3">
               <label className="block">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-muted">Workspace</span>
+                <span className="text-xs text-white/70">Workspace</span>
                 <select className="field mt-1 text-sm" value={workspace?.id} onChange={e => setWorkspace(e.target.value)}>
                   {user.workspaces.map(w => <option key={w.id} value={w.id}>{w.client_name || w.name}</option>)}
                 </select>
@@ -60,7 +60,7 @@ export function AppShell({ children, title, actions }: { children: React.ReactNo
             </div>
           )}
 
-          <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 py-4">
+          <nav className="flex-1 overflow-y-auto py-4">
             {NAV.map(n => {
               const active = path.startsWith(n.href);
               return (
@@ -74,29 +74,29 @@ export function AppShell({ children, title, actions }: { children: React.ReactNo
             })}
           </nav>
 
-          <div className="border-t border-rule p-4">
-            <div className="flex items-center gap-2.5 rounded-md bg-surface-sunken p-2.5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-customs-tint text-sm font-bold text-customs">{initial}</span>
+          <div className="border-t border-white/15 p-4">
+            <div className="flex items-center gap-2.5 p-1">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-canary text-sm font-bold text-ink">{initial}</span>
               <div className="min-w-0 flex-1 text-xs">
-                <p className="truncate font-semibold text-ink">{user.email}</p>
-                <p className="mt-0.5 text-muted">
-                  <span className="badge-customs px-1.5 py-0">{user.plan}</span>{" "}
-                  <Link href="/pricing" className="font-medium text-customs hover:underline">Change</Link>
+                <p className="truncate font-semibold">{user.guest ? "Demo visitor" : user.email}</p>
+                <p className="mt-0.5 text-white/70">
+                  <span className="inline-block first-letter:uppercase">{user.plan} plan</span>{" "}
+                  {!user.guest && <Link href="/pricing" className="text-white underline">Change</Link>}
                 </p>
               </div>
             </div>
-            <button onClick={logout} className="mt-2 w-full rounded-md px-2.5 py-1.5 text-left text-xs font-medium text-muted transition-colors hover:bg-surface-sunken hover:text-stop">
-              Log out
+            <button onClick={logout} className="mt-2 w-full rounded-md px-2.5 py-1.5 text-left text-xs text-white/70 hover:text-white">
+              {user.guest ? "Leave the demo" : "Log out"}
             </button>
           </div>
         </aside>
         <main className="min-w-0 flex-1">
-          <header className="no-print sticky top-0 z-10 flex items-center gap-3 border-b border-rule bg-surface/85 px-5 py-4 backdrop-blur-md md:px-8">
+          <header className="no-print sticky top-0 z-10 flex items-center gap-3 border-b border-rule bg-surface px-5 py-4 md:px-8">
             <button className="btn-quiet px-2 py-1.5 md:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>☰</button>
             <h1 className="flex-1 text-lg font-bold tracking-tight">{title}</h1>
             {actions}
           </header>
-          <div className="animate-fade-in px-5 py-6 md:px-8">{children}</div>
+          <div className="mx-auto max-w-7xl px-5 py-6 md:px-8">{children}</div>
         </main>
       </div>
     </div>

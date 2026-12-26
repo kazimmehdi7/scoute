@@ -1,0 +1,12 @@
+# Render blueprint for a free public demo: New > Blueprint, then pick this repository.
+services:
+  - type: web
+    name: scoute-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./demo/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true

@@ -16,7 +16,7 @@ export function Summary({ opp, edited }: { opp: Opportunity; edited: boolean }) 
             {edited && <span className="badge-customs">Your numbers</span>}
             {opp.why_today}
           </p>
-          <h2 className="mt-2 text-2xl font-bold md:text-3xl">{sell.title}</h2>
+          <h2 className="mt-2 text-2xl leading-tight md:text-3xl">{sell.title}</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted">{actionMeaning[opp.action]}</p>
 
           <ul className="mt-4 space-y-1.5 text-sm">
@@ -65,7 +65,7 @@ export function Summary({ opp, edited }: { opp: Opportunity; edited: boolean }) 
 function PriceBar({ profit: p }: { profit: NonNullable<Opportunity["profit"]> }) {
   const parts = [
     { label: "Product, shipping and duty", amount: p.landed, color: "bg-customs" },
-    { label: "Platform fees", amount: p.fees, color: "bg-customs/50" },
+    { label: "Platform fees", amount: p.fees, color: "bg-customs/40" },
     { label: "Ads", amount: p.ads, color: "bg-hold" },
     { label: "Returns and buffer", amount: p.returns + p.buffer, color: "bg-rule-strong" },
     { label: "You keep", amount: p.net, color: "bg-go" },

@@ -14,6 +14,7 @@ from ..auth import current_user
 from ..config import settings
 from ..db import SessionLocal, get_db
 from ..models import User
+from ..services.guest import is_guest
 from .schemas import CheckoutIn
 
 router = APIRouter()
@@ -36,6 +37,8 @@ def _portal_url(user: User) -> str:
 
 @router.post("/billing/checkout")
 def checkout(body: CheckoutIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    if is_guest(user):
+        raise HTTPException(400, "Create an account to choose a plan. This demo account already includes every feature.")
     if not settings.stripe_secret_key and not settings.is_production:
         user.plan = body.plan   # development without Stripe: switch instantly to try the features
         db.commit()

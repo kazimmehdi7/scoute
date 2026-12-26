@@ -92,6 +92,17 @@ class RecalcIn(BaseModel):
     overrides: Overrides = {}
 
 
+class CalculateIn(BaseModel):
+    title: str = Field("", max_length=200)   # picks the duty rate
+    sell: float = Field(gt=0, le=100_000, allow_inf_nan=False)
+    supplier: float = Field(ge=0, le=100_000, allow_inf_nan=False)
+    ship: float = Field(0, ge=0, le=100_000, allow_inf_nan=False)
+    ad_pct: float = Field(0.2, ge=0, le=0.8)
+    market: Literal["US", "EU"] = "US"
+    channel: Literal["shopify", "amazon", "tiktok_shop", "ebay"] = "shopify"
+    sourcing: Literal["china", "us_warehouse"] = "china"
+
+
 class WatchIn(BaseModel):
     opportunity_id: str
     workspace_id: str | None = None

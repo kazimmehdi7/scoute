@@ -14,7 +14,7 @@ from app.clock import utcnow
 from app.config import settings
 from app.db import SessionLocal
 from app.engine import duty
-from app.models import Opportunity, SearchJob, SentinelProduct, Usage, WatchItem
+from app.models import Opportunity, SearchJob, SentinelProduct, Usage, User, WatchItem
 from app.services import monitoring
 
 
@@ -367,3 +367,48 @@ def test_cleanup_keeps_tracked_products_and_fails_stuck_searches(account):
 def test_health_and_meta(client):
     assert client.get("/api/health").json() == {"ok": True}
     assert "shopify" in client.get("/api/meta").json()["channels"]
+
+
+# ---------------------------------------------------------------- demo visitors and the public calculator
+def _guest(client) -> tuple[dict, dict]:
+    body = client.post("/api/auth/guest").json()
+    return body["user"], {"Authorization": f"Bearer {body['token']}"}
+
+
+def test_guest_account_starts_with_a_working_store(client):
+    user, headers = _guest(client)
+    assert user["guest"] and user["plan"] == "business" and len(user["workspaces"]) == 2
+    watched = client.get("/api/watchlist", headers=headers).json()
+    assert len(watched) == 4 and all(len(w["history"]) == 14 for w in watched)
+    sentinel = client.get("/api/sentinel", headers=headers).json()
+    assert sentinel["kpis"]["using_real_cpa"] == 3
+    assert sentinel["items"][0]["health"]["threat_level"] == "CRITICAL"
+    assert client.get("/api/alerts", headers=headers).json()
+    assert client.post("/api/billing/checkout", headers=headers, json={"plan": "pro"}).status_code == 400
+
+
+def test_guests_only_exist_in_demo_mode_and_expire(client, account, monkeypatch):
+    user, headers = _guest(client)
+    member = account()
+    member.set(created_at=utcnow() - timedelta(days=400))
+    with SessionLocal() as db:
+        db.get(User, user["id"]).created_at = utcnow() - timedelta(hours=25)
+        db.commit()
+    services.cleanup()
+    assert client.get("/api/me", headers=headers).status_code == 401
+    member.get("/me")
+
+    from dataclasses import replace
+
+    from app.api import account as account_api
+    monkeypatch.setattr(account_api, "settings", replace(settings, demo=False))
+    assert client.post("/api/auth/guest").status_code == 404
+
+
+def test_public_calculator(client):
+    body = {"title": "Yoga mat", "sell": 30, "supplier": 5, "ship": 2, "ad_pct": 0.2}
+    result = client.post("/api/calculate", json=body).json()
+    assert result["duty"]["rate"] == pytest.approx(0.62)
+    assert result["verdict"]["action"] == "SOURCE"
+    assert client.post("/api/calculate", json={**body, "sell": 8}).json()["verdict"]["action"] == "SKIP"
+    assert client.post("/api/calculate", json={**body, "sell": 0}).status_code == 422

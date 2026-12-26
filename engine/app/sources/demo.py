@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import random
-from datetime import date
+from datetime import date, timedelta
 
 from ..listing import SELL, SUPPLY, Listing
 
@@ -101,6 +101,8 @@ def search(query: str) -> list[tuple]:
 
 
 def drift(asin: str, base_sell: float, base_cost: float, day: date) -> tuple:
-    """Deterministic daily wobble so the Watch job produces believable changes in demo mode."""
-    r = _seed(asin, day.isoformat())
-    return round(base_sell * (1 + r.uniform(-0.16, 0.12)), 2), round(base_cost * (1 + r.uniform(-0.05, 0.22)), 2)
+    """Deterministic price movement for demo mode. Averaging a week of noise makes prices wander instead of jump."""
+    week = [_seed(asin, (day - timedelta(days=n)).isoformat()) for n in range(7)]
+    moves = [(r.uniform(-0.38, 0.32), r.uniform(-0.25, 0.4)) for r in week]
+    sell, cost = (sum(move) / len(week) for move in zip(*moves, strict=True))
+    return round(base_sell * (1 + sell), 2), round(base_cost * (1 + cost), 2)

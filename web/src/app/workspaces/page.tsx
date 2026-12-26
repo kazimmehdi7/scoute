@@ -61,7 +61,7 @@ export default function WorkspacesPage() {
             <div
               key={w.id}
               className={`panel flex flex-col justify-between border p-5 transition-all duration-200 ${
-                isCurrent ? "border-customs ring-1 ring-customs/30 bg-customs-tint/40" : "border-rule bg-surface hover:-translate-y-0.5 hover:border-rule-strong hover:shadow-md"
+                isCurrent ? "border-customs ring-1 ring-customs/30 bg-customs-tint/40" : "border-rule bg-surface hover:border-rule-strong hover:shadow-md"
               }`}
             >
               <div>
@@ -180,7 +180,7 @@ export default function WorkspacesPage() {
           </div>
         </form>
       ) : (
-        <div className="kpi-card p-4 text-xs text-muted max-w-xl shadow-sm">
+        <div className="panel p-4 text-xs text-muted max-w-xl shadow-sm">
           You are using all {user.limits.workspaces} workspaces on your plan.
         </div>
       )}

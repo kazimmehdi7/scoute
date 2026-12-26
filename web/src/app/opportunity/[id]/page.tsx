@@ -13,6 +13,7 @@ import { AffiliateCard, NoMatch } from "@/components/opportunity/NoProfit";
 import { Edits, Simulator, toOverrides } from "@/components/opportunity/Simulator";
 import { Summary } from "@/components/opportunity/Summary";
 import { SupplierCard } from "@/components/opportunity/SupplierCard";
+import { PriceCurve } from "@/components/PriceCurve";
 import { Loading, Notice } from "@/components/ui";
 import { api, errorText, withWs } from "@/lib/api";
 import type { Calculation, Opportunity } from "@/lib/types";
@@ -134,6 +135,12 @@ export default function OpportunityPage() {
             {tab === "launch" && opp.launch && <LaunchNotes launch={opp.launch} />}
           </section>
           <div className="space-y-6">
+            {view.price_curve && (
+              <section className="panel p-5">
+                <h3 className="mb-2 font-bold">What should you charge?</h3>
+                <PriceCurve points={view.price_curve} sell={profit.sell} target={profit.target} />
+              </section>
+            )}
             <FailureMap failure={failure} sell={profit.sell} />
             <SupplierCard supplier={opp.supplier} match={opp.match_confidence} />
           </div>

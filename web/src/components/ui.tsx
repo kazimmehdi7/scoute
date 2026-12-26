@@ -3,10 +3,10 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { money } from "@/lib/format";
 
-export function Logo({ href = "/", large = false }: { href?: string; large?: boolean }) {
+export function Logo({ href = "/", large = false, light = false }: { href?: string; large?: boolean; light?: boolean }) {
   return (
-    <Link href={href} className={`flex items-center gap-2 font-extrabold tracking-tight text-ink ${large ? "text-2xl" : "text-xl"}`}>
-      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-grad-customs text-sm text-white shadow-sm" aria-hidden>S</span>
+    <Link href={href} className={`label-type flex items-center gap-2 no-underline ${large ? "text-4xl" : "text-3xl"} ${light ? "text-white hover:text-white" : "text-ink hover:text-ink"}`}>
+      <span className="h-[.8em] w-[.8em] shrink-0 border-[.13em] border-ink bg-canary" aria-hidden />
       Scoute
     </Link>
   );
@@ -21,14 +21,16 @@ export function Loading({ children = "Loading…" }: { children?: React.ReactNod
   );
 }
 
-export function Kpi({ label, value, note, accent = "rule-strong", tone = "text-ink" }: {
-  label: string; value: React.ReactNode; note?: string; accent?: string; tone?: string;
-}) {
+export function Kpis({ children }: { children: React.ReactNode }) {
+  return <dl className="panel mb-6 grid grid-cols-2 gap-px overflow-hidden bg-rule lg:grid-cols-4">{children}</dl>;
+}
+
+export function Kpi({ label, value, note, tone = "text-ink" }: { label: string; value: React.ReactNode; note?: string; tone?: string }) {
   return (
-    <div className="kpi-card" style={{ "--tile-accent": `var(--${accent})` } as React.CSSProperties}>
-      <span className="text-xs font-semibold text-muted">{label}</span>
-      <p className={`num mt-1 text-2xl font-extrabold ${tone}`}>{value}</p>
-      {note && <p className="text-xs text-muted">{note}</p>}
+    <div className="bg-surface p-4">
+      <dt className="text-sm text-muted">{label}</dt>
+      <dd className={`num mt-0.5 text-2xl font-bold ${tone}`}>{value}</dd>
+      {note && <dd className="text-xs text-muted">{note}</dd>}
     </div>
   );
 }

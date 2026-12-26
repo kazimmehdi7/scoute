@@ -3,7 +3,7 @@ import pytest
 
 from app.engine import duty
 from app.engine.failure import analyse
-from app.engine.profit import breakeven_units, compute, net_exact
+from app.engine.profit import breakeven_units, compute, net_exact, price_curve
 
 INPUTS = {"sell": 20.0, "supplier": 4.0, "ship": 2.0, "duty_rate": 0.25, "flat_duty": 0.0, "broker": 1.0,
           "channel": "shopify", "ad_pct": 0.20, "return_rate": 0.05, "buffer_pct": 0.05, "target_pct": 0.15}
@@ -57,3 +57,10 @@ def test_duty_depends_on_market_and_sourcing():
     assert duty.estimate("Yoga mat", "US", "us_warehouse")["rate"] == 0
     assert duty.estimate("Yoga mat", "EU", "china")["flat_usd"] == pytest.approx(3.27)
     assert duty.estimate("Yoga mat", "US", "domestic")["mode"] == "none"
+
+
+def test_price_curve_crosses_zero_at_the_break_point():
+    curve = price_curve(INPUTS)
+    zero = next(p["break_point"] for p in analyse(INPUTS)["points"] if p["key"] == "sell")
+    assert all((p["net"] > 0) == (p["price"] > zero) for p in curve)
+    assert next(p["net"] for p in curve if p["price"] == INPUTS["sell"]) == compute(INPUTS)["net"]
