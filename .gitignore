@@ -1,0 +1,23 @@
+# Secrets and local settings
+.env
+.env.local
+
+# Python
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Next.js
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local runtime data
+*.db
+*.db-shm
+*.db-wal
+engine/debug/
+.DS_Store

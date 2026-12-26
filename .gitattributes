@@ -1,0 +1,4 @@
+* text=auto
+*.bat text eol=crlf
+# Saved marketplace pages are test data, not source code
+engine/tests/fixtures/** linguist-vendored

@@ -1,0 +1,52 @@
+# The whole product on one server, with automatic HTTPS. See docs/DEPLOYMENT.md.
+#   docker compose -f docker-compose.prod.yml up -d --build
+services:
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [engine, web]
+
+  web:
+    build:
+      context: ./web
+      args:
+        NEXT_PUBLIC_SITE_URL: https://${DOMAIN}
+    restart: unless-stopped
+
+  engine:
+    build:
+      context: ./engine
+      args:
+        LIVE_DATA: ${LIVE_DATA:-false}
+    restart: unless-stopped
+    env_file: ./engine/.env
+    environment:
+      ENVIRONMENT: production
+      FRONTEND_URL: https://${DOMAIN}
+      DATABASE_URL: postgresql+psycopg://scoute:${POSTGRES_PASSWORD}@postgres:5432/scoute
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: scoute
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: scoute
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scoute"]
+      interval: 5s
+      retries: 10
+    volumes: [pgdata:/var/lib/postgresql/data]
+
+volumes:
+  pgdata:
+  caddy_data:

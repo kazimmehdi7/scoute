@@ -1,8 +1,0 @@
-**/.env
-**/.env.local
-**/venv/
-**/__pycache__/
-**/node_modules/
-web/.next/
-engine/scoute.db
-engine/debug/
