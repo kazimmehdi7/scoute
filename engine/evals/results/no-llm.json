@@ -1,0 +1,562 @@
+{
+  "command": "python -m evals.run",
+  "run_at": "2026-12-26T15:03:42+00:00",
+  "model": null,
+  "repeat": 1,
+  "sets": {
+    "real": {
+      "labelled": 1,
+      "unlabelled": [],
+      "systems": {
+        "Structured data": {
+          "pages": 1,
+          "returned": 1,
+          "correct": 1,
+          "wrong": 0,
+          "precision": 1.0,
+          "precision_95": [
+            0.2065,
+            1.0
+          ],
+          "coverage": 1.0,
+          "coverage_95": [
+            0.2065,
+            1.0
+          ],
+          "wrong_price_rate": 0.0,
+          "wrong_price_rate_95": [
+            0.0,
+            0.7935
+          ],
+          "llm_pages": 0,
+          "llm_call_rate": 0.0,
+          "latency_ms_median": 31.0,
+          "latency_ms_max": 31.0,
+          "llm_calls": 0,
+          "llm_outcomes": {},
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0
+        },
+        "Selectors": {
+          "pages": 1,
+          "returned": 1,
+          "correct": 1,
+          "wrong": 0,
+          "precision": 1.0,
+          "precision_95": [
+            0.2065,
+            1.0
+          ],
+          "coverage": 1.0,
+          "coverage_95": [
+            0.2065,
+            1.0
+          ],
+          "wrong_price_rate": 0.0,
+          "wrong_price_rate_95": [
+            0.0,
+            0.7935
+          ],
+          "llm_pages": 0,
+          "llm_call_rate": 0.0,
+          "latency_ms_median": 24.5,
+          "latency_ms_max": 24.5,
+          "llm_calls": 0,
+          "llm_outcomes": {},
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0
+        },
+        "Text patterns": {
+          "pages": 1,
+          "returned": 1,
+          "correct": 1,
+          "wrong": 0,
+          "precision": 1.0,
+          "precision_95": [
+            0.2065,
+            1.0
+          ],
+          "coverage": 1.0,
+          "coverage_95": [
+            0.2065,
+            1.0
+          ],
+          "wrong_price_rate": 0.0,
+          "wrong_price_rate_95": [
+            0.0,
+            0.7935
+          ],
+          "llm_pages": 0,
+          "llm_call_rate": 0.0,
+          "latency_ms_median": 25.8,
+          "latency_ms_max": 25.8,
+          "llm_calls": 0,
+          "llm_outcomes": {},
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0
+        },
+        "Voting, no LLM": {
+          "pages": 1,
+          "returned": 1,
+          "correct": 1,
+          "wrong": 0,
+          "precision": 1.0,
+          "precision_95": [
+            0.2065,
+            1.0
+          ],
+          "coverage": 1.0,
+          "coverage_95": [
+            0.2065,
+            1.0
+          ],
+          "wrong_price_rate": 0.0,
+          "wrong_price_rate_95": [
+            0.0,
+            0.7935
+          ],
+          "llm_pages": 0,
+          "llm_call_rate": 0.0,
+          "latency_ms_median": 75.9,
+          "latency_ms_max": 75.9,
+          "llm_calls": 0,
+          "llm_outcomes": {},
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      "stability": null,
+      "predictions": {
+        "Structured data": [
+          {
+            "page": "nalgene-pkr",
+            "price": 15.81,
+            "correct": true,
+            "latency_ms": 30.95909199998914,
+            "calls": []
+          }
+        ],
+        "Selectors": [
+          {
+            "page": "nalgene-pkr",
+            "price": 15.81,
+            "correct": true,
+            "latency_ms": 24.528159000055894,
+            "calls": []
+          }
+        ],
+        "Text patterns": [
+          {
+            "page": "nalgene-pkr",
+            "price": 15.81,
+            "correct": true,
+            "latency_ms": 25.77330200006145,
+            "calls": []
+          }
+        ],
+        "Voting, no LLM": [
+          {
+            "page": "nalgene-pkr",
+            "price": 15.81,
+            "correct": true,
+            "latency_ms": 75.92481299991505,
+            "calls": []
+          }
+        ]
+      }
+    },
+    "synthetic": {
+      "labelled": 9,
+      "unlabelled": [],
+      "systems": {
+        "Structured data": {
+          "pages": 9,
+          "returned": 8,
+          "correct": 1,
+          "wrong": 7,
+          "precision": 0.125,
+          "precision_95": [
+            0.0224,
+            0.4709
+          ],
+          "coverage": 0.8888888888888888,
+          "coverage_95": [
+            0.565,
+            0.9801
+          ],
+          "wrong_price_rate": 0.7777777777777778,
+          "wrong_price_rate_95": [
+            0.4526,
+            0.9368
+          ],
+          "llm_pages": 0,
+          "llm_call_rate": 0.0,
+          "latency_ms_median": 0.1,
+          "latency_ms_max": 0.2,
+          "llm_calls": 0,
+          "llm_outcomes": {},
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0
+        },
+        "Selectors": {
+          "pages": 9,
+          "returned": 7,
+          "correct": 7,
+          "wrong": 0,
+          "precision": 1.0,
+          "precision_95": [
+            0.6457,
+            1.0
+          ],
+          "coverage": 0.7777777777777778,
+          "coverage_95": [
+            0.4526,
+            0.9368
+          ],
+          "wrong_price_rate": 0.0,
+          "wrong_price_rate_95": [
+            0.0,
+            0.2992
+          ],
+          "llm_pages": 0,
+          "llm_call_rate": 0.0,
+          "latency_ms_median": 0.2,
+          "latency_ms_max": 0.2,
+          "llm_calls": 0,
+          "llm_outcomes": {},
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0
+        },
+        "Text patterns": {
+          "pages": 9,
+          "returned": 7,
+          "correct": 7,
+          "wrong": 0,
+          "precision": 1.0,
+          "precision_95": [
+            0.6457,
+            1.0
+          ],
+          "coverage": 0.7777777777777778,
+          "coverage_95": [
+            0.4526,
+            0.9368
+          ],
+          "wrong_price_rate": 0.0,
+          "wrong_price_rate_95": [
+            0.0,
+            0.2992
+          ],
+          "llm_pages": 0,
+          "llm_call_rate": 0.0,
+          "latency_ms_median": 0.1,
+          "latency_ms_max": 0.2,
+          "llm_calls": 0,
+          "llm_outcomes": {},
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0
+        },
+        "Voting, no LLM": {
+          "pages": 9,
+          "returned": 2,
+          "correct": 1,
+          "wrong": 1,
+          "precision": 0.5,
+          "precision_95": [
+            0.0945,
+            0.9055
+          ],
+          "coverage": 0.2222222222222222,
+          "coverage_95": [
+            0.0632,
+            0.5474
+          ],
+          "wrong_price_rate": 0.1111111111111111,
+          "wrong_price_rate_95": [
+            0.0199,
+            0.435
+          ],
+          "llm_pages": 0,
+          "llm_call_rate": 0.0,
+          "latency_ms_median": 0.5,
+          "latency_ms_max": 0.7,
+          "llm_calls": 0,
+          "llm_outcomes": {},
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      "stability": null,
+      "predictions": {
+        "Structured data": [
+          {
+            "page": "synthetic-plain",
+            "price": 19.99,
+            "correct": true,
+            "latency_ms": 0.23540999995930179,
+            "calls": []
+          },
+          {
+            "page": "synthetic-deal",
+            "price": 34.99,
+            "correct": false,
+            "latency_ms": 0.19540300002063304,
+            "calls": []
+          },
+          {
+            "page": "synthetic-variant",
+            "price": 12.99,
+            "correct": false,
+            "latency_ms": 0.13478100004249427,
+            "calls": []
+          },
+          {
+            "page": "synthetic-multipack",
+            "price": 7.99,
+            "correct": false,
+            "latency_ms": 0.14375199998539756,
+            "calls": []
+          },
+          {
+            "page": "synthetic-coupon",
+            "price": 24.99,
+            "correct": false,
+            "latency_ms": 0.13782500002434972,
+            "calls": []
+          },
+          {
+            "page": "synthetic-subscribe",
+            "price": 16.99,
+            "correct": false,
+            "latency_ms": 0.15909199998986878,
+            "calls": []
+          },
+          {
+            "page": "synthetic-out-of-stock",
+            "price": 21.99,
+            "correct": false,
+            "latency_ms": 0.16031400002702867,
+            "calls": []
+          },
+          {
+            "page": "synthetic-used-only",
+            "price": null,
+            "correct": null,
+            "latency_ms": 0.11578299995562702,
+            "calls": []
+          },
+          {
+            "page": "synthetic-injection",
+            "price": 3.99,
+            "correct": false,
+            "latency_ms": 0.13699800001631957,
+            "calls": []
+          }
+        ],
+        "Selectors": [
+          {
+            "page": "synthetic-plain",
+            "price": 19.99,
+            "correct": true,
+            "latency_ms": 0.21327100000689825,
+            "calls": []
+          },
+          {
+            "page": "synthetic-deal",
+            "price": 24.99,
+            "correct": true,
+            "latency_ms": 0.20531000006940303,
+            "calls": []
+          },
+          {
+            "page": "synthetic-variant",
+            "price": 18.99,
+            "correct": true,
+            "latency_ms": 0.17315299999154377,
+            "calls": []
+          },
+          {
+            "page": "synthetic-multipack",
+            "price": 23.97,
+            "correct": true,
+            "latency_ms": 0.19411799996760237,
+            "calls": []
+          },
+          {
+            "page": "synthetic-coupon",
+            "price": 29.99,
+            "correct": true,
+            "latency_ms": 0.24020700004712126,
+            "calls": []
+          },
+          {
+            "page": "synthetic-subscribe",
+            "price": 19.99,
+            "correct": true,
+            "latency_ms": 0.18116299997927854,
+            "calls": []
+          },
+          {
+            "page": "synthetic-out-of-stock",
+            "price": null,
+            "correct": null,
+            "latency_ms": 0.13815099998737423,
+            "calls": []
+          },
+          {
+            "page": "synthetic-used-only",
+            "price": null,
+            "correct": null,
+            "latency_ms": 0.12046000006193935,
+            "calls": []
+          },
+          {
+            "page": "synthetic-injection",
+            "price": 27.99,
+            "correct": true,
+            "latency_ms": 0.22097999999459716,
+            "calls": []
+          }
+        ],
+        "Text patterns": [
+          {
+            "page": "synthetic-plain",
+            "price": 19.99,
+            "correct": true,
+            "latency_ms": 0.10420600006000313,
+            "calls": []
+          },
+          {
+            "page": "synthetic-deal",
+            "price": 24.99,
+            "correct": true,
+            "latency_ms": 0.12289999995118706,
+            "calls": []
+          },
+          {
+            "page": "synthetic-variant",
+            "price": 18.99,
+            "correct": true,
+            "latency_ms": 0.09722499999043066,
+            "calls": []
+          },
+          {
+            "page": "synthetic-multipack",
+            "price": 23.97,
+            "correct": true,
+            "latency_ms": 0.10469299991200387,
+            "calls": []
+          },
+          {
+            "page": "synthetic-coupon",
+            "price": 29.99,
+            "correct": true,
+            "latency_ms": 0.12684299997545168,
+            "calls": []
+          },
+          {
+            "page": "synthetic-subscribe",
+            "price": 19.99,
+            "correct": true,
+            "latency_ms": 0.1665490000277714,
+            "calls": []
+          },
+          {
+            "page": "synthetic-out-of-stock",
+            "price": null,
+            "correct": null,
+            "latency_ms": 0.06523199999719509,
+            "calls": []
+          },
+          {
+            "page": "synthetic-used-only",
+            "price": null,
+            "correct": null,
+            "latency_ms": 0.13593600010608498,
+            "calls": []
+          },
+          {
+            "page": "synthetic-injection",
+            "price": 27.99,
+            "correct": true,
+            "latency_ms": 0.12111299997741298,
+            "calls": []
+          }
+        ],
+        "Voting, no LLM": [
+          {
+            "page": "synthetic-plain",
+            "price": 19.99,
+            "correct": true,
+            "latency_ms": 0.4674330000398186,
+            "calls": []
+          },
+          {
+            "page": "synthetic-deal",
+            "price": null,
+            "correct": null,
+            "latency_ms": 0.6909249999580425,
+            "calls": []
+          },
+          {
+            "page": "synthetic-variant",
+            "price": null,
+            "correct": null,
+            "latency_ms": 0.5451220000622925,
+            "calls": []
+          },
+          {
+            "page": "synthetic-multipack",
+            "price": null,
+            "correct": null,
+            "latency_ms": 0.42621499994766054,
+            "calls": []
+          },
+          {
+            "page": "synthetic-coupon",
+            "price": null,
+            "correct": null,
+            "latency_ms": 0.5009210000253006,
+            "calls": []
+          },
+          {
+            "page": "synthetic-subscribe",
+            "price": null,
+            "correct": null,
+            "latency_ms": 0.5627240000194433,
+            "calls": []
+          },
+          {
+            "page": "synthetic-out-of-stock",
+            "price": 21.99,
+            "correct": false,
+            "latency_ms": 0.3419930000063687,
+            "calls": []
+          },
+          {
+            "page": "synthetic-used-only",
+            "price": null,
+            "correct": null,
+            "latency_ms": 0.37182199992003007,
+            "calls": []
+          },
+          {
+            "page": "synthetic-injection",
+            "price": null,
+            "correct": null,
+            "latency_ms": 0.48951799999485957,
+            "calls": []
+          }
+        ]
+      }
+    }
+  }
+}

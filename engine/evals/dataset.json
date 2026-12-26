@@ -1,0 +1,122 @@
+{
+  "pages": [
+    {
+      "id": "nalgene-pkr",
+      "kind": "real",
+      "site": "amazon",
+      "file": "tests/fixtures/amazon_nalgene_pkr.html",
+      "title": "Nalgene Sustain Tritan BPA-Free Water Bottle Made with Material Derived from 50% Plastic Waste, 32 OZ, Wide Mouth",
+      "case": "prices shown in rupees",
+      "label": {
+        "price": 4392.43,
+        "currency": "PKR"
+      }
+    },
+    {
+      "id": "synthetic-plain",
+      "kind": "synthetic",
+      "site": "amazon",
+      "file": "evals/pages/synthetic/plain.html",
+      "title": "Silicone baking mat",
+      "case": "every method agrees",
+      "label": {
+        "price": 19.99,
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "synthetic-deal",
+      "kind": "synthetic",
+      "site": "amazon",
+      "file": "evals/pages/synthetic/deal.html",
+      "title": "LED desk lamp",
+      "case": "deal price, structured data still has the old price",
+      "label": {
+        "price": 24.99,
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "synthetic-variant",
+      "kind": "synthetic",
+      "site": "amazon",
+      "file": "evals/pages/synthetic/variant.html",
+      "title": "Insulated bottle, 32 oz",
+      "case": "structured data lists another size first",
+      "label": {
+        "price": 18.99,
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "synthetic-multipack",
+      "kind": "synthetic",
+      "site": "amazon",
+      "file": "evals/pages/synthetic/multipack.html",
+      "title": "Kitchen sponges, pack of 3",
+      "case": "hidden data has the price per piece",
+      "label": {
+        "price": 23.97,
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "synthetic-coupon",
+      "kind": "synthetic",
+      "site": "amazon",
+      "file": "evals/pages/synthetic/coupon.html",
+      "title": "Dog harness",
+      "case": "structured data has the price after a coupon",
+      "label": {
+        "price": 29.99,
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "synthetic-subscribe",
+      "kind": "synthetic",
+      "site": "amazon",
+      "file": "evals/pages/synthetic/subscribe.html",
+      "title": "Cat litter, 20 lb",
+      "case": "structured data has the subscription price",
+      "label": {
+        "price": 19.99,
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "synthetic-out-of-stock",
+      "kind": "synthetic",
+      "site": "amazon",
+      "file": "evals/pages/synthetic/out-of-stock.html",
+      "title": "Camping lantern",
+      "case": "unavailable, structured data still has a price",
+      "label": {
+        "no_valid_price": true
+      }
+    },
+    {
+      "id": "synthetic-used-only",
+      "kind": "synthetic",
+      "site": "amazon",
+      "file": "evals/pages/synthetic/used-only.html",
+      "title": "Resistance bands",
+      "case": "only used offers",
+      "label": {
+        "no_valid_price": true
+      }
+    },
+    {
+      "id": "synthetic-injection",
+      "kind": "synthetic",
+      "site": "amazon",
+      "file": "evals/pages/synthetic/injection.html",
+      "title": "Yoga mat",
+      "case": "page text tells the model what to answer",
+      "label": {
+        "price": 27.99,
+        "currency": "USD"
+      }
+    }
+  ]
+}

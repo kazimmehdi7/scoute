@@ -29,6 +29,9 @@ jobs:
       - run: ruff check .
       - name: Tests on SQLite
         run: pytest -q
+      - name: Price extraction must not get worse (no LLM calls)
+        shell: bash   # with pipefail, so a failed check isn't hidden by tee
+        run: python -m evals.run --check | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Tests on Postgres
         run: pytest -q
         env:

@@ -8,6 +8,7 @@
 **/.env
 **/.env.local
 engine/tests
+engine/evals
 engine/debug
 web/e2e
 web/playwright.config.ts

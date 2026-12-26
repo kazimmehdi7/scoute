@@ -20,6 +20,7 @@ flowchart LR
 | `engine/app/services/` | Workflows: daily list, product search, monitoring, cleanup |
 | `engine/app/engine/` | The calculations: profit, break points, duty, matching, verdict. No database or web code. |
 | `engine/app/extract/` | Reading a price from a page, with voting |
+| `engine/evals/` | Labelled pages and the price extraction evaluation ([guide](EVALS.md)) |
 | `engine/app/sources/` | One module per marketplace, plus demo data and brand risk |
 | `engine/app/data/` | Duty, fee, return, commission and currency tables, edited without code changes |
 | `web/src/app/` | One folder per page |

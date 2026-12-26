@@ -1,0 +1,10 @@
+{
+  "real": {
+    "labelled": 1,
+    "wrong_price_rate": 0.0
+  },
+  "synthetic": {
+    "labelled": 9,
+    "wrong_price_rate": 0.1111
+  }
+}
