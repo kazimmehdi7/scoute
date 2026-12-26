@@ -100,6 +100,6 @@ python -m evals.run --update-baseline
 
 With this few pages it catches obvious breakage, not small changes.
 
-## Known failure
+## What it has found so far
 
-`synthetic-out-of-stock` returns $21.99 for a product that can't be bought. When structured data is the only method that finds a price, voting accepts it without checking availability. It stays in the baseline until that is fixed.
+The first run showed voting returning $21.99 for a sold-out product (`synthetic-out-of-stock`). Only the hidden structured data still had a price, and voting accepted it without checking availability. Such a page now counts as unavailable, and the LLM isn't asked about it.

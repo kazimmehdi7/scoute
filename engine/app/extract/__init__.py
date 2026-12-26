@@ -109,6 +109,14 @@ async def extract_price(page: Any, site: str, scope: str = "product", title: str
         results = [selectors.extract(page, site, scope), patterns.extract(page, site, scope)]
     decision = _decide(results)
 
+    # Hidden data can keep an old price after a product sells out, so a price found only there needs the page to be buyable.
+    # Checked before the LLM, which could otherwise pick that old price.
+    in_doubt = decision.status in (NONE, UNVERIFIED) or decision.agreeing == ["structured"]
+    if scope == "product" and in_doubt and _unavailable(page, site):
+        decision.status, decision.price, decision.confidence = UNAVAILABLE, None, 0.0
+        decision.reason = "Page says the item can't be bought right now"
+        return decision
+
     if decision.status == UNVERIFIED and scope == "product" and use_ai:
         zone = " ".join(all_text(z, 800) for sel in rules(site).get("price_zones", []) for z in css(page, sel)[:1])
         pool = [c for r in results for c in r.candidates]
@@ -120,8 +128,6 @@ async def extract_price(page: Any, site: str, scope: str = "product", title: str
             decision.methods["ai"] = ai.error
         decision.ai_call = ai.call
 
-    if decision.status in (NONE, UNVERIFIED) and scope == "product" and _unavailable(page, site):
-        decision.status, decision.price, decision.reason = UNAVAILABLE, None, "Page says the item can't be bought right now"
     return decision
 
 

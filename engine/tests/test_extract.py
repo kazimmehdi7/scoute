@@ -87,6 +87,29 @@ class TestProductVote(unittest.TestCase):
         self.assertEqual(r.status, UNAVAILABLE)
         self.assertFalse(r.usable)
 
+    SOLD_OUT = '<div id="availability"><span>Currently unavailable.</span></div>'
+
+    def test_sold_out_page_with_an_old_hidden_price(self):
+        """Structured data can keep the last price long after the product stopped being sold."""
+        html = """<script type="application/ld+json">{"@type":"Product","offers":{"price":"21.99","priceCurrency":"USD"}}</script>"""
+        r = run(extract_price(page(html + self.SOLD_OUT), "amazon", use_ai=False))
+        self.assertEqual((r.status, r.price), (UNAVAILABLE, None))
+        r = run(extract_price(page(html + '<div id="availability">In Stock</div>'), "amazon", use_ai=False))
+        self.assertEqual((r.status, r.price), (LIKELY, 21.99))
+
+    def test_sold_out_page_is_never_sent_to_the_llm(self):
+        async def must_not_run(title, pool, zone):
+            self.fail("the LLM was asked about a product that can't be bought")
+        with mock.patch.object(ai_check, "extract", must_not_run):
+            r = run(extract_price(page(CONFLICT.replace("</body>", self.SOLD_OUT + "</body>")), "amazon"))
+        self.assertEqual((r.status, r.price), (UNAVAILABLE, None))
+
+    def test_visible_agreed_price_beats_an_unavailable_note(self):
+        """The buy box can mention an unavailable option next to a price that can be paid."""
+        r = run(extract_price(page(PRODUCT.replace('<div id="buybox">', '<div id="buybox">Gift wrap is currently unavailable.')),
+                              "amazon", use_ai=False))
+        self.assertEqual((r.status, r.price), (VERIFIED, 19.99))
+
     def test_empty_page(self):
         r = run(extract_price(page("<html><body>nothing</body></html>"), "amazon", use_ai=False))
         self.assertEqual(r.status, NONE)

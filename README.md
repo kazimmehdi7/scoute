@@ -46,7 +46,7 @@ docker build -f demo/Dockerfile -t scoute-demo . && docker run --rm -p 3000:3000
 - **One pure profit function.** Break points, alerts and the live simulator all use it, so numbers never disagree between screens. ([`profit.py`](engine/app/engine/profit.py), [`failure.py`](engine/app/engine/failure.py))
 - **Safe background work.** Searches never wait behind the daily build, and Postgres advisory locks stop several app instances from doing the same job twice. ([`jobs.py`](engine/app/jobs.py), [`dlock.py`](engine/app/dlock.py))
 - **Security basics covered.** Bcrypt, single-use hashed email tokens, session revocation, rate limits, signed webhooks, ownership checks and a content security policy.
-- **Tested.** 155 tests cover the calculations, real saved marketplace pages and the full API, on SQLite and PostgreSQL. Playwright then uses the real app in a browser, at desktop and phone size. CI runs it all on every push.
+- **Tested.** 158 tests cover the calculations, real saved marketplace pages and the full API, on SQLite and PostgreSQL. Playwright then uses the real app in a browser, at desktop and phone size. CI runs it all on every push.
 
 More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
