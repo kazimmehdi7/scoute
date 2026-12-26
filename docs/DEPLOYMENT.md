@@ -4,7 +4,17 @@
 
 `demo/Dockerfile` puts the web app, the API and a SQLite file in one container with sample data. It runs in under 512 MB of memory, so a free plan is enough.
 
-On [Render](https://render.com), choose **New > Blueprint** and pick this repository; `render.yaml` holds the settings. Any other host that builds a Dockerfile works too: use `demo/Dockerfile` with the repository root as the build context.
+On [Render](https://render.com):
+
+1. Sign up with GitHub and let Render access this repository.
+2. Choose **New > Blueprint**, pick the repository and the `main` branch. Render reads `render.yaml`.
+3. Give the blueprint a name, check that it lists one free web service called `scoute-demo`, and apply it.
+4. Wait for the first build. When the service is live, open its `onrender.com` address and add `/api/health`: it should answer `{"ok":true}`.
+5. Open the address itself and choose **Open the live demo**.
+
+Free services sleep when nobody visits, so the first visit after a quiet period is slow. The site only opens once the API is ready.
+
+Any other host that builds a Dockerfile works too: use `demo/Dockerfile` with the repository root as the build context.
 
 Visitors get their own store, deleted after a day. The database resets whenever the container restarts, so don't use this setup for real customers.
 
