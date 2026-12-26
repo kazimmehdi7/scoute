@@ -8,13 +8,18 @@ export const metadata: Metadata = {
   description: "The engineering behind Scoute: price voting, supplier matching, a pure profit engine and safe background jobs.",
 };
 
-const REPO = "https://github.com/kazimmehdi7/Test123";
+const REPO = "https://github.com/kazimmehdi7/scoute";
 
 const PROBLEMS = [
   {
     problem: "A page shows five prices. Which one is real?",
     answer: "Structured data, page selectors and text patterns each vote. Two that agree verify a price. If they disagree and nothing settles it, the price is thrown away and the user is told, because a wrong price is worse than none.",
     code: ["engine/app/extract/__init__.py", "Price voting"],
+  },
+  {
+    problem: "How far can you trust an LLM with a price?",
+    answer: "Only as a tie-breaker. It is called when the other methods disagree, and it picks a number from the prices they already found, so it can't make one up. Page text is treated as untrusted, and an hourly budget caps the calls. If it can't decide, no price is shown.",
+    code: ["engine/app/extract/ai_check.py", "LLM tie-breaker"],
   },
   {
     problem: "Is this supplier selling the same thing?",
@@ -51,7 +56,7 @@ export default function HowItIsBuilt() {
     <>
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-5 pb-20 pt-14 sm:px-6">
-        <h1 className="label-type max-w-3xl text-[clamp(3rem,7vw,5rem)]">Five hard questions behind one number</h1>
+        <h1 className="label-type max-w-3xl text-[clamp(3rem,7vw,5rem)]">Six hard questions behind one number</h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
           Scoute answers “what do I keep per sale?” I&apos;m Kazim Mehdi, and I built it as a full product: the data engine, the API, the
           interface, billing and deployment. These are the problems that took the most thought.

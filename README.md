@@ -1,6 +1,6 @@
 # Scoute
 
-[![CI](https://github.com/kazimmehdi7/Test123/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kazimmehdi7/Test123/actions/workflows/ci.yml)
+[![CI](https://github.com/kazimmehdi7/scoute/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kazimmehdi7/scoute/actions/workflows/ci.yml)
 
 **Know if a product will make money before you order it.**
 
@@ -40,6 +40,7 @@ docker build -f demo/Dockerfile -t scoute-demo . && docker run --rm -p 3000:3000
 ## Engineering highlights
 
 - **Prices are voted on, not trusted.** Structured data, CSS selectors and text patterns each propose a price. When they disagree and nothing settles it, the price is discarded instead of shown. ([`extract/`](engine/app/extract))
+- **An LLM breaks ties, inside strict limits.** It is called only when those methods disagree, and it can only pick a price already found on the page: it answers with an option number, never a price. Page text is sent as untrusted data, and an hourly budget caps the calls. Without a key or a usable answer, the price stays unverified and isn't shown. ([`ai_check.py`](engine/app/extract/ai_check.py))
 - **Supplier matching compares like with like.** Titles become entities (product type, size, material, pack count), so a pack of 4 is never priced against a single item. ([`matching.py`](engine/app/engine/matching.py))
 - **One pure profit function.** Break points, alerts and the live simulator all use it, so numbers never disagree between screens. ([`profit.py`](engine/app/engine/profit.py), [`failure.py`](engine/app/engine/failure.py))
 - **Safe background work.** Searches never wait behind the daily build, and Postgres advisory locks stop several app instances from doing the same job twice. ([`jobs.py`](engine/app/jobs.py), [`dlock.py`](engine/app/dlock.py))

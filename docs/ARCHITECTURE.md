@@ -42,6 +42,13 @@ Shared facts are stored once. Personal numbers are always calculated, so changin
 
 **Job queue in memory.** Workers are threads inside the API process, so there is no extra service to run. The cost: a search in progress is lost on restart. Cleanup marks it failed and the user can retry. Move to a queue such as RQ or Celery when searches need to survive restarts.
 
+**The LLM breaks ties, it doesn't read prices.** `engine/app/extract/ai_check.py` runs only on a product page where structured data, selectors and text patterns disagree and voting can't settle it.
+
+- It gets a numbered list of the prices those methods found and returns a number from that list, or null. Any other answer is rejected, so it can't introduce a new price.
+- Page text is untrusted: it is shortened, sent as data in a separate message, and the model is told to ignore instructions in it. The list is the real protection. An injected instruction could still push it towards a wrong price on the list.
+- `EXTRACT_AI_MAX_PER_HOUR` caps calls per process (60 by default), so a changed page layout can't run up a bill.
+- With no key, no budget left or a failed call, the price stays unverified and isn't shown.
+
 **Advisory locks.** Each daily job takes a Postgres lock first, so running two app instances never sends an alert twice.
 
 **Alerts compare with the last alert, not yesterday.** A price that slides 4% a day would otherwise never trigger one.
