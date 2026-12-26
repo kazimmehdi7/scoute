@@ -47,6 +47,9 @@ Shared facts are stored once. Personal numbers are always calculated, so changin
 - It gets a numbered list of the prices those methods found and returns a number from that list, or null. Any other answer is rejected, so it can't introduce a new price.
 - Page text is untrusted: it is shortened, sent as data in a separate message, and the model is told to ignore instructions in it. The list is the real protection. An injected instruction could still push it towards a wrong price on the list.
 - `EXTRACT_AI_MAX_PER_HOUR` caps calls per process (60 by default), so a changed page layout can't run up a bill.
+- Strict JSON schema fixes the shape of the answer, and our own check still decides whether to accept it.
+- Timeouts, 429 and 5xx errors get one retry, which counts towards the budget. Running out of credit isn't retried.
+- Each request logs model, latency, tokens, estimated cost and outcome, never the key or page text. Prices are in `engine/app/data/llm_models.json`.
 - With no key, no budget left or a failed call, the price stays unverified and isn't shown.
 
 **Advisory locks.** Each daily job takes a Postgres lock first, so running two app instances never sends an alert twice.

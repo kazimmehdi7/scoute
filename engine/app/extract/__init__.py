@@ -38,6 +38,7 @@ class PriceResult:
     agreeing: list[str] = field(default_factory=list)
     methods: dict[str, Any] = field(default_factory=dict)   # method -> its vote (or error) for logs
     reason: str = ""
+    ai_call: ai_check.Call | None = None                    # model, latency, tokens and cost, when the LLM was asked
 
     @property
     def usable(self) -> bool:
@@ -117,6 +118,7 @@ async def extract_price(page: Any, site: str, scope: str = "product", title: str
             decision = _decide(results)
         else:
             decision.methods["ai"] = ai.error
+        decision.ai_call = ai.call
 
     if decision.status in (NONE, UNVERIFIED) and scope == "product" and _unavailable(page, site):
         decision.status, decision.price, decision.reason = UNAVAILABLE, None, "Page says the item can't be bought right now"

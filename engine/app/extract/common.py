@@ -45,6 +45,7 @@ class MethodResult:
     method: str
     candidates: list[Candidate] = field(default_factory=list)   # first = this method's choice
     error: str | None = None
+    call: Any = None        # the LLM call behind this result (ai_check.Call), if there was one
 
     @property
     def primary(self) -> Candidate | None:

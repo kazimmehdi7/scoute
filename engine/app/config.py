@@ -43,7 +43,7 @@ class Settings:
     feed_hour_utc: int = int(_get("FEED_HOUR_UTC", "10"))
 
     openai_api_key: str = _get("OPENAI_API_KEY")
-    ai_model: str = _get("EXTRACT_AI_MODEL", "gpt-4o-mini")
+    ai_model: str = _get("EXTRACT_AI_MODEL", "gpt-6-luna")
     ai_max_per_hour: int = int(_get("EXTRACT_AI_MAX_PER_HOUR", "60"))
     stripe_secret_key: str = _get("STRIPE_SECRET_KEY")
     stripe_webhook_secret: str = _get("STRIPE_WEBHOOK_SECRET")

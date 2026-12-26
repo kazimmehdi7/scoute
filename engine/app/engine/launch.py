@@ -9,6 +9,7 @@ import re
 import httpx
 
 from ..config import settings
+from ..llm import sampling
 
 logger = logging.getLogger(__name__)
 
@@ -49,7 +50,8 @@ async def polish(title: str, base: dict) -> dict:
         async with httpx.AsyncClient(timeout=25) as c:
             r = await c.post("https://api.openai.com/v1/chat/completions",
                              headers={"Authorization": f"Bearer {settings.openai_api_key}"},
-                             json={"model": settings.ai_model, "temperature": 0.4, "response_format": {"type": "json_object"},
+                             json={"model": settings.ai_model, **sampling(settings.ai_model, temperature=0.4),
+                                   "response_format": {"type": "json_object"},
                                    "messages": [{"role": "user", "content": prompt}]})
         r.raise_for_status()
         answer = json.loads(r.json()["choices"][0]["message"]["content"])

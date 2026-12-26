@@ -54,6 +54,7 @@ Run the same command after every update. Database changes are applied at startup
 | `STRIPE_WEBHOOK_SECRET` | Keeps plans in sync with Stripe |
 | `ADMIN_EMAILS` | Accounts that may open `/api/admin/status` and start a job by hand |
 | `OPENAI_API_KEY` | Better ad ideas, and a tie-breaker when price readings disagree (optional) |
+| `EXTRACT_AI_MODEL`, `EXTRACT_AI_MAX_PER_HOUR` | The OpenAI model for both (`gpt-6-luna`), and how many tie-breaker requests one process may send per hour (60) |
 
 In Stripe, add a webhook to `https://YOUR_DOMAIN/api/billing/webhook` for `checkout.session.completed` and `customer.subscription.created`, `.updated` and `.deleted`. Turn on the customer portal with plan changes and cancellation. Try it all with test keys first.
 
